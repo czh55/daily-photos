@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2026年11月28日 星期六</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">17</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">7</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "Tetrapod Jar", "photographer": "Met Museum", "desc": "构图上，Tetrapod Jar以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP23127.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/314522", "id": 642}, {"title": "Tälsäm or yä bərana kətab (healing scroll)", "photographer": "Northern Highlands däbtära (religious scholar)", "desc": "构图上，Tälsäm or yä bərana kətab (healing scroll)以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Northern Highlands däbtära (religious scholar)的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP326509.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/320962", "id": 723}, {"title": "Irises", "photographer": "Vincent van Gogh", "desc": "构图上，Irises以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Vincent van Gogh的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP346474.jpg", "category": "风景", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436528", "id": 229}, {"title": "Black white macro modern line", "photographer": "Openverse 摄影师", "desc": "构图上，Black white macro modern line以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Openverse 摄影师的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "architecture", "architecture photos", "facade", "modern", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxNzE5Nzg2LXdpa2ltZWRpYS1pbWFnZS1rb3diYmk0NC5qcGc.jpg", "category": "建筑", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/3283222/free-photo-image-modern-symbol-facade", "id": 203}, {"title": "Capital", "photographer": "Met Museum", "desc": "构图上，Capital以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/is/original/10.175.85.JPG", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/456175", "id": 677}, {"title": "Emil Paje Photography | Commercial, Weddings, Portrait & Lifesytle, Wildlife ...", "photographer": "emilpaje", "desc": "构图上，Emil Paje Photography | Commercial, Weddings, Portrait & Lifesytle, Wildlife ...以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，emilpaje的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "|", "commercial", "emil", "lifesytle", "flickr"], "img": "https://live.staticflickr.com/8750/16636486947_8095f50de4_b.jpg", "category": "自然", "source": "flickr", "source_url": "https://www.flickr.com/photos/62227281@N08/16636486947", "id": 38}, {"title": "Black Hills Region, SD, USA", "photographer": "NASA", "desc": "构图上，Black Hills Region, SD, USA以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/sl2-81-157/sl2-81-157~orig.jpg", "category": "自然", "source": "nasa", "source_url": "https://images.nasa.gov/details-sl2-81-157", "id": 146}, {"title": "Heroic Landscape with Rainbow", "photographer": "Joseph Anton Koch", "desc": "构图上，Heroic Landscape with Rainbow以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Joseph Anton Koch的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP224123.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/439844", "id": 661}, {"title": "Hortensia", "photographer": "Fernand Khnopff", "desc": "构图上，Hortensia以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Fernand Khnopff的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP354135.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/679686", "id": 560}, {"title": "Landscapes, Figures, and Flowers", "photographer": "Chen Hongshou", "desc": "构图上，Landscapes, Figures, and Flowers以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Chen Hongshou的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/as/original/1985_121_A_sf.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/44759", "id": 347}, {"title": "A Peasant Family", "photographer": "Antoine Le Nain", "desc": "构图上，A Peasant Family以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Antoine Le Nain的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP131218.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/438779", "id": 404}, {"title": "Miracle of Saint Gregory", "photographer": "Anonymous, Netherlandish, 16th century", "desc": "构图上，Miracle of Saint Gregory以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Anonymous, Netherlandish, 16th century的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP801712.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/335498", "id": 567}, {"title": "Daoist Sage and Hawk", "photographer": "Soga Nichokuan", "desc": "构图上，Daoist Sage and Hawk以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Soga Nichokuan的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/as/original/DP704988.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/53008", "id": 763}, {"title": "In social life, Sikander Khan was friendly and kind.jpg", "photographer": "Nasirkyz", "desc": "构图上，In social life, Sikander Khan was friendly and kind.jpg以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Nasirkyz的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/In_social_life%2C_Sikander_Khan_was_friendly_and_kind.jpg/960px-In_social_life%2C_Sikander_Khan_was_friendly_and_kind.jpg", "category": "纪实", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AIn_social_life%2C_Sikander_Khan_was_friendly_and_kind.jpg", "id": 98}, {"title": "Terracotta fragment of a kylix: eye-cup (drinking cup)", "photographer": "Met Museum", "desc": "构图上，Terracotta fragment of a kylix: eye-cup (drinking cup)以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/gr/original/DVB13369_1_ff.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/756044", "id": 370}, {"title": "Al Ma'wa for Nature and Wildlife 18.jpg", "photographer": "Mohammad hajeer", "desc": "构图上，Al Ma'wa for Nature and Wildlife 18.jpg以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Mohammad hajeer的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Al_Ma%27wa_for_Nature_and_Wildlife_18.jpg/960px-Al_Ma%27wa_for_Nature_and_Wildlife_18.jpg", "category": "自然", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AAl_Ma%27wa_for_Nature_and_Wildlife_18.jpg", "id": 333}, {"title": "Male Figurine", "photographer": "Met Museum", "desc": "构图上，Male Figurine以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP-13440-021.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/315492", "id": 673}, {"title": "Johann I (1468–1532), the Constant, Elector of Saxony", "photographer": "Lucas Cranach the Elder", "desc": "构图上，Johann I (1468–1532), the Constant, Elector of Saxony以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Lucas Cranach the Elder的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP280599.jpg", "category": "自然", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436046", "id": 389}, {"title": "Handscroll of Ten Homoerotic (Nanshoku) Scenes", "photographer": "Miyagawa Chōshun 宮川長春", "desc": "构图上，Handscroll of Ten Homoerotic (Nanshoku) Scenes以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Miyagawa Chōshun 宮川長春的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/as/original/DP-24890-002.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/888663", "id": 313}, {"title": "Elderly Gambian woman face portrait.jpg", "photographer": "Ferdinand Reus", "desc": "构图上，Elderly Gambian woman face portrait.jpg以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Ferdinand Reus的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Elderly_Gambian_woman_face_portrait.jpg/960px-Elderly_Gambian_woman_face_portrait.jpg", "category": "肖像", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AElderly_Gambian_woman_face_portrait.jpg", "id": 216}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>

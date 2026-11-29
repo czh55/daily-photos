@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2026年11月29日 星期日</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">18</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">8</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "Thomas Carlyle", "photographer": "Julia Margaret Cameron", "desc": "构图上，Thomas Carlyle以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Julia Margaret Cameron的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ph/original/DP295239.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/269434", "id": 594}, {"title": "Gibraltar, Arsenal, &c: Buena Vista", "photographer": "thegetty", "desc": "构图上，Gibraltar, Arsenal, &c: Buena Vista以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，thegetty的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "buena vista", "city", "mountain", "nature", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2xyL2dldHR5MTA4eW10LWltYWdlLmpwZw.jpg", "category": "风景", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/14320905/gibraltar-the-arsenal-andc-from-buena-vista-francis-frith", "id": 185}, {"title": "Cypresses", "photographer": "Vincent van Gogh", "desc": "构图上，Cypresses以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Vincent van Gogh的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP130999.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437980", "id": 436}, {"title": "The Nymphaeum of the Villa di Papa Giulio, Rome", "photographer": "Hubert Robert", "desc": "构图上，The Nymphaeum of the Villa di Papa Giulio, Rome以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Hubert Robert的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP226756.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/339696", "id": 798}, {"title": "Judith with the Head of Holofernes", "photographer": "Lucas Cranach the Elder", "desc": "构图上，Judith with the Head of Holofernes以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Lucas Cranach the Elder的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP280784.jpg", "category": "自然", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436038", "id": 539}, {"title": "See the light!", "photographer": "VinothChandar", "desc": "构图上，See the light!以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，VinothChandar的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "capture", "chennai", "light", "madras", "flickr"], "img": "https://live.staticflickr.com/6004/5957574260_eefc56639c_b.jpg", "category": "光影", "source": "flickr", "source_url": "https://www.flickr.com/photos/44345361@N06/5957574260", "id": 526}, {"title": "Architectural Geometry - geograph.org.uk - 7962428.jpg", "photographer": "Anthony O'Neil", "desc": "构图上，Architectural Geometry - geograph.org.uk - 7962428.jpg以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Anthony O'Neil的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Architectural_Geometry_-_geograph.org.uk_-_7962428.jpg/960px-Architectural_Geometry_-_geograph.org.uk_-_7962428.jpg", "category": "建筑", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AArchitectural_Geometry_-_geograph.org.uk_-_7962428.jpg", "id": 55}, {"title": "Portrait Photography of a Man.jpg", "photographer": "Ready Street", "desc": "构图上，Portrait Photography of a Man.jpg以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Ready Street的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/2/25/Portrait_Photography_of_a_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "category": "肖像", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3APortrait_Photography_of_a_Man.jpg", "id": 733}, {"title": "Hermann von Wedigh III (died 1560)", "photographer": "Hans Holbein the Younger", "desc": "构图上，Hermann von Wedigh III (died 1560)以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Hans Holbein the Younger的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP164836.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436658", "id": 489}, {"title": "Dublin pride 2016 parade - Dublin, Ireland - Documentary photography", "photographer": "Giuseppe Milo (www.pixael.com)", "desc": "构图上，Dublin pride 2016 parade - Dublin, Ireland - Documentary photography以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giuseppe Milo (www.pixael.com)的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "amazon", "amnesty", "documentary", "dropbox", "flickr"], "img": "https://live.staticflickr.com/7330/27286938683_4591fcfa42_b.jpg", "category": "纪实", "source": "flickr", "source_url": "https://www.flickr.com/photos/87690240@N03/27286938683", "id": 221}, {"title": "Embroidered bag with fringe", "photographer": "Nasca artist", "desc": "构图上，Embroidered bag with fringe以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Nasca artist的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP-26541-001.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/315700", "id": 292}, {"title": "Bowl with Courtly and Astrological Motifs", "photographer": "Met Museum", "desc": "构图上，Bowl with Courtly and Astrological Motifs以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/is/original/DP170379.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/451379", "id": 804}, {"title": "Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.", "photographer": "Basile Morin", "desc": "构图上，Colorful canal houses at golden hour in Damrak avenue Amsterdam the Netherlands.以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Basile Morin的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg/960px-Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "光影", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AColorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg", "id": 618}, {"title": "Relief panel", "photographer": "Met Museum", "desc": "构图上，Relief panel以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/an/original/DP355694.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/322621", "id": 534}, {"title": "Brunch communautaire avec les candidats de la ville de Québec / Community bru...", "photographer": "Michael Ignatieff", "desc": "构图上，Brunch communautaire avec les candidats de la ville de Québec / Community bru...以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Michael Ignatieff的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "ignatieff", "michael", "quebec", "flickr"], "img": "https://live.staticflickr.com/5257/5526711344_83dba237a5_b.jpg", "category": "街拍", "source": "flickr", "source_url": "https://www.flickr.com/photos/14231352@N08/5526711344", "id": 833}, {"title": "Four upholstery panels for a settee", "photographer": "Beauvais", "desc": "构图上，Four upholstery panels for a settee以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Beauvais的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/es/original/DP221524.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/231000", "id": 305}, {"title": "Bowl with Musicians", "photographer": "Met Museum", "desc": "构图上，Bowl with Musicians以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/is/original/DP221330.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/448672", "id": 302}, {"title": "Canal side social life - geograph.org.uk - 4668830.jpg", "photographer": "Andy Stephenson", "desc": "构图上，Canal side social life - geograph.org.uk - 4668830.jpg以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Andy Stephenson的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Canal_side_social_life_-_geograph.org.uk_-_4668830.jpg/960px-Canal_side_social_life_-_geograph.org.uk_-_4668830.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "纪实", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3ACanal_side_social_life_-_geograph.org.uk_-_4668830.jpg", "id": 633}, {"id": 13, "title": "巴塔哥尼亚秋色", "photographer": "未知摄影师", "desc": "南美尽头的原始秋景。火红的山毛榉林与湛蓝的湖泊形成浓烈对比，远山积雪将画面带入一种超越时间的永恒感。", "tags": ["风景", "色彩", "自然"], "img": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80", "category": "风景", "source": "unsplash"}, {"title": "Portrait Young Woman Jacob Adriaensz", "photographer": "lacma", "desc": "构图上，Portrait Young Woman Jacob Adriaensz以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，lacma的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "fashion", "fashion photography", "portrait", "portrait woman", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAyL2xhY21hMjMwMTc2LWltYWdlLmpwZw.jpg", "category": "肖像", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/11933069/image-face-person-art", "id": 851}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>

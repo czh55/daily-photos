@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2026年12月06日 星期日</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">18</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">8</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "Apis dorsata nest on a tree at golden hour in Laos.jpg", "photographer": "Basile Morin", "desc": "构图上，Apis dorsata nest on a tree at golden hour in Laos.jpg以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Basile Morin的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Apis_dorsata_nest_on_a_tree_at_golden_hour_in_Laos.jpg/960px-Apis_dorsata_nest_on_a_tree_at_golden_hour_in_Laos.jpg", "category": "光影", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AApis_dorsata_nest_on_a_tree_at_golden_hour_in_Laos.jpg", "id": 113}, {"title": "Monochrome Alicante Airport Roof # dailyshoot", "photographer": "Leshaines123", "desc": "构图上，Monochrome Alicante Airport Roof # dailyshoot以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Leshaines123的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "365", "abstract", "airport", "alicante", "flickr"], "img": "https://live.staticflickr.com/8428/7788986136_8805b54959_b.jpg", "category": "黑白", "source": "flickr", "source_url": "https://www.flickr.com/photos/46018453@N06/7788986136", "id": 174}, {"title": "Vesturhorn Mountains - Iceland - Landscape photography", "photographer": "Giuseppe Milo (www.pixael.com)", "desc": "构图上，Vesturhorn Mountains - Iceland - Landscape photography以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giuseppe Milo (www.pixael.com)的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "europe", "geotagged", "ice", "iceland", "flickr"], "img": "https://live.staticflickr.com/4619/40428299302_73299938c8_b.jpg", "category": "风景", "source": "flickr", "source_url": "https://www.flickr.com/photos/87690240@N03/40428299302", "id": 21}, {"title": "Henry Taylor. Author of \"Philip Van Artevelde\"", "photographer": "Julia Margaret Cameron", "desc": "构图上，Henry Taylor. Author of \"Philip Van Artevelde\"以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Julia Margaret Cameron的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ph/original/DP318598.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/268706", "id": 90}, {"title": "Brunch communautaire avec les candidats de la ville de Québec / Community bru...", "photographer": "Michael Ignatieff", "desc": "构图上，Brunch communautaire avec les candidats de la ville de Québec / Community bru...以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Michael Ignatieff的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "ignatieff", "michael", "quebec", "flickr"], "img": "https://live.staticflickr.com/5256/5526711132_769052868f_b.jpg", "category": "街拍", "source": "flickr", "source_url": "https://www.flickr.com/photos/14231352@N08/5526711132", "id": 280}, {"id": 18, "title": "北海道雪景", "photographer": "未知摄影师", "desc": "暴雪后的宁静。被厚雪覆盖的树木如同雕塑，蓝调的光线赋予了冬季森林一种近乎神圣的氛围，时间仿佛在此凝固。", "tags": ["雪景", "自然", "蓝调"], "img": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=800&q=80", "category": "自然", "source": "unsplash"}, {"title": "Earth observation taken by the Expedition 30 crewmember", "photographer": "NASA", "desc": "构图上，Earth observation taken by the Expedition 30 crewmember以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/iss030e099324/iss030e099324~orig.jpg", "category": "街拍", "source": "nasa", "source_url": "https://images.nasa.gov/details-iss030e099324", "id": 73}, {"title": "Mountain Vista", "photographer": "Openverse 摄影师", "desc": "构图上，Mountain Vista以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Openverse 摄影师的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "clothing", "light", "man", "mountain", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNTE5Mi1pbWFnZS1rd3lzYzJ3ay5qcGc.jpg", "category": "风景", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/5969519/mountain-vista", "id": 133}, {"title": "Triptych", "photographer": "Met Museum", "desc": "构图上，Triptych以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/md/original/DP142954.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/464278", "id": 104}, {"title": "Basket of Flowers", "photographer": "Eugène Delacroix", "desc": "构图上，Basket of Flowers以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Eugène Delacroix的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-14347-001.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436175", "id": 735}, {"title": "Water-lily textile", "photographer": "Associated Artists", "desc": "构图上，Water-lily textile以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Associated Artists的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ad/original/DP14669.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/14004", "id": 797}, {"title": "Rocky Mountain National Park", "photographer": "NASA", "desc": "构图上，Rocky Mountain National Park以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000242/GSFC_20171208_Archive_e000242~large.jpg", "category": "风景", "source": "nasa", "source_url": "https://images.nasa.gov/details-GSFC_20171208_Archive_e000242", "id": 189}, {"title": "Don Andrés de Andrade y la Cal", "photographer": "Bartolomé Estebán Murillo", "desc": "构图上，Don Andrés de Andrade y la Cal以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Bartolomé Estebán Murillo的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-16333-001.jpg", "category": "街拍", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437173", "id": 75}, {"title": "Modified celt-pendant with incised motifs", "photographer": "Olmec artist(s)", "desc": "构图上，Modified celt-pendant with incised motifs以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Olmec artist(s)的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP-23470-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/310467", "id": 698}, {"title": "In Full Sunlight (En plein soleil)", "photographer": "James Tissot", "desc": "构图上，In Full Sunlight (En plein soleil)以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，James Tissot的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-21607-001.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/438887", "id": 394}, {"title": "Christ at the Column", "photographer": "Delli brothers", "desc": "构图上，Christ at the Column以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Delli brothers的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP812346.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/364478", "id": 279}, {"title": "The New City Hall, New York", "photographer": "Pavel Petrovich Svinin", "desc": "构图上，The New City Hall, New York以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Pavel Petrovich Svinin的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ad/original/ap42.95.4.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/12735", "id": 766}, {"title": "Roses", "photographer": "Vincent van Gogh", "desc": "构图上，Roses以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Vincent van Gogh的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP346475.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436534", "id": 89}, {"title": "Carlo Rimbotti (1518–1591)", "photographer": "Francesco Salviati (Francesco de' Rossi)", "desc": "构图上，Carlo Rimbotti (1518–1591)以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Francesco Salviati (Francesco de' Rossi)的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-14882-001.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/761570", "id": 395}, {"title": "Earth Obsersation taken by the Expedition 11 crew", "photographer": "NASA", "desc": "构图上，Earth Obsersation taken by the Expedition 11 crew以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/iss011e09680/iss011e09680~orig.jpg", "category": "黑白", "source": "nasa", "source_url": "https://images.nasa.gov/details-iss011e09680", "id": 849}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>

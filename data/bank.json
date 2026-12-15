@@ -13130,6 +13130,21 @@
       "source": "rawpixel",
       "source_url": "https://www.rawpixel.com/image/10054104/portrait-egyptian-woman-c-1870-otto-schoefft",
       "id": 860
+    },
+    {
+      "title": "SpaceX Super Heavy Booster KSC Arrival",
+      "photographer": "NASA",
+      "desc": "构图上，SpaceX Super Heavy Booster KSC Arrival以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对光影题材的独到观察与共鸣。",
+      "tags": [
+        "光影",
+        "nasa",
+        "space"
+      ],
+      "img": "https://images-assets.nasa.gov/image/KSC-20261212-PH-KLS01_0026/KSC-20261212-PH-KLS01_0026~orig.JPG",
+      "category": "光影",
+      "source": "nasa",
+      "source_url": "https://images.nasa.gov/details-KSC-20261212-PH-KLS01_0026",
+      "id": 861
     }
   ]
 }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2026年12月20日 星期日</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">17</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">8</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "Barratt with AgCam setup", "photographer": "NASA", "desc": "构图上，Barratt with AgCam setup以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/iss019e007253/iss019e007253~orig.jpg", "category": "自然", "source": "nasa", "source_url": "https://images.nasa.gov/details-iss019e007253", "id": 196}, {"title": "Portable Icon with the Virgin Eleousa", "photographer": "Met Museum", "desc": "构图上，Portable Icon with the Virgin Eleousa以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/md/original/DP-38912-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/474336", "id": 377}, {"title": "Ixion, from \"The Four Disgracers\"", "photographer": "Hendrick Goltzius", "desc": "构图上，Ixion, from \"The Four Disgracers\"以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Hendrick Goltzius的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP108231.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/343582", "id": 801}, {"title": "Salome", "photographer": "Henri Regnault", "desc": "构图上，Salome以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Henri Regnault的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/ep16.95.R.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437384", "id": 211}, {"title": "Blue Candid - Flickr - Waterford Man.jpg", "photographer": "Waterford_Man", "desc": "构图上，Blue Candid - Flickr - Waterford Man.jpg以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Waterford_Man的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Blue_Candid_-_Flickr_-_Waterford_Man.jpg/960px-Blue_Candid_-_Flickr_-_Waterford_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "街拍", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3ABlue_Candid_-_Flickr_-_Waterford_Man.jpg", "id": 612}, {"title": "The last light - Tokyo, Japan - Black and white photography", "photographer": "Giuseppe Milo (www.pixael.com)", "desc": "构图上，The last light - Tokyo, Japan - Black and white photography以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giuseppe Milo (www.pixael.com)的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "alone", "architecture", "black", "blackandwhite", "flickr"], "img": "https://live.staticflickr.com/4625/38830543685_ee97444be0_b.jpg", "category": "黑白", "source": "flickr", "source_url": "https://www.flickr.com/photos/87690240@N03/38830543685", "id": 119}, {"title": "A Sphere, Projecting Against a Plane", "photographer": "James Gillray", "desc": "构图上，A Sphere, Projecting Against a Plane以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，James Gillray的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP808152.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/391758", "id": 507}, {"title": "Twin Stars", "photographer": "Luis Falero", "desc": "构图上，Twin Stars以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Luis Falero的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP800314.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/335370", "id": 448}, {"title": "Young Woman with a Pink", "photographer": "Hans Memling", "desc": "构图上，Young Woman with a Pink以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Hans Memling的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-45396-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437059", "id": 306}, {"title": "Two Tahitian Women", "photographer": "Paul Gauguin", "desc": "构图上，Two Tahitian Women以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Paul Gauguin的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DT1342.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436446", "id": 543}, {"title": "Plaque carved in relief with Egyptianizing creature", "photographer": "Met Museum", "desc": "构图上，Plaque carved in relief with Egyptianizing creature以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/an/original/DP-28973-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/325345", "id": 219}, {"title": "A Farmhouse with a Thatched Roof and Trees Beside a River", "photographer": "Constant Troyon", "desc": "构图上，A Farmhouse with a Thatched Roof and Trees Beside a River以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Constant Troyon的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP812257.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/334671", "id": 500}, {"title": "Mosaic glass bowl fragment", "photographer": "Met Museum", "desc": "构图上，Mosaic glass bowl fragment以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/gr/original/DP22081edited1.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/257088", "id": 227}, {"title": "Intervale Scenic Vista White Mountain North Conway.jpg", "photographer": "EgorovaSvetlana", "desc": "构图上，Intervale Scenic Vista White Mountain North Conway.jpg以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，EgorovaSvetlana的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Intervale_Scenic_Vista_White_Mountain_North_Conway.jpg/960px-Intervale_Scenic_Vista_White_Mountain_North_Conway.jpg", "category": "风景", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AIntervale_Scenic_Vista_White_Mountain_North_Conway.jpg", "id": 186}, {"title": "A Seaman's Wife's Reckoning", "photographer": "Thomas Rowlandson", "desc": "构图上，A Seaman's Wife's Reckoning以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Thomas Rowlandson的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP884507.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/811771", "id": 805}, {"title": "Chapel and Forest of Light, Keele University - geograph.org.uk - 6738137.jpg", "photographer": "Jonathan Hutchins", "desc": "构图上，Chapel and Forest of Light, Keele University - geograph.org.uk - 6738137.jpg以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Jonathan Hutchins的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Chapel_and_Forest_of_Light%2C_Keele_University_-_geograph.org.uk_-_6738137.jpg/960px-Chapel_and_Forest_of_Light%2C_Keele_University_-_geograph.org.uk_-_6738137.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "自然", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AChapel_and_Forest_of_Light%2C_Keele_University_-_geograph.org.uk_-_6738137.jpg", "id": 608}, {"title": "OSIRIS-REx NASA Social", "photographer": "NASA", "desc": "构图上，OSIRIS-REx NASA Social以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/KSC-20160907-PH_KLS02_0002/KSC-20160907-PH_KLS02_0002~orig.jpg", "category": "纪实", "source": "nasa", "source_url": "https://images.nasa.gov/details-KSC-20160907-PH_KLS02_0002", "id": 102}, {"title": "New York City Street Scenes - Building Geometry", "photographer": "Steven Pisano", "desc": "构图上，New York City Street Scenes - Building Geometry以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Steven Pisano的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "flickr"], "img": "https://live.staticflickr.com/642/20746466564_1917011b4c_b.jpg", "category": "建筑", "source": "flickr", "source_url": "https://www.flickr.com/photos/45776673@N04/20746466564", "id": 51}, {"title": "Elektrostal. Urban architecture. img 004.jpg", "photographer": "Dmitry Makeev", "desc": "构图上，Elektrostal. Urban architecture. img 004.jpg以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Dmitry Makeev的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Elektrostal._Urban_architecture._img_004.jpg/960px-Elektrostal._Urban_architecture._img_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "建筑", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AElektrostal._Urban_architecture._img_004.jpg", "id": 585}, {"title": "Jerusalem from the Mount of Olives", "photographer": "Charles-Théodore Frère", "desc": "构图上，Jerusalem from the Mount of Olives以风景元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Charles-Théodore Frère的镜头传递出对风景题材的独到观察与共鸣。", "tags": ["风景", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DT2000.jpg", "category": "风景", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436418", "id": 570}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>

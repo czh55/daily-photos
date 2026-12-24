@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2026年12月24日 星期四</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">16</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">7</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "Argentine black and white tegu (Salvator merianae) male Vicente Lopez.jpg", "photographer": "Charles J. Sharp", "desc": "构图上，Argentine black and white tegu (Salvator merianae) male Vicente Lopez.jpg以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Charles J. Sharp的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Argentine_black_and_white_tegu_%28Salvator_merianae%29_male_Vicente_Lopez.jpg/960px-Argentine_black_and_white_tegu_%28Salvator_merianae%29_male_Vicente_Lopez.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "黑白", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AArgentine_black_and_white_tegu_%28Salvator_merianae%29_male_Vicente_Lopez.jpg", "id": 620}, {"title": "Architectural Geometry - geograph.org.uk - 7962428.jpg", "photographer": "Anthony O'Neil", "desc": "构图上，Architectural Geometry - geograph.org.uk - 7962428.jpg以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Anthony O'Neil的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Architectural_Geometry_-_geograph.org.uk_-_7962428.jpg/960px-Architectural_Geometry_-_geograph.org.uk_-_7962428.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "建筑", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AArchitectural_Geometry_-_geograph.org.uk_-_7962428.jpg", "id": 609}, {"title": "The Penitence of Saint Jerome", "photographer": "Joachim Patinir", "desc": "构图上，The Penitence of Saint Jerome以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Joachim Patinir的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DT5549.jpg", "category": "自然", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437261", "id": 148}, {"title": "NASA astronaut Zena Cardman poses for a portrait", "photographer": "NASA", "desc": "构图上，NASA astronaut Zena Cardman poses for a portrait以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，NASA的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "nasa", "space"], "img": "https://images-assets.nasa.gov/image/jsc2024e022261_alt2/jsc2024e022261_alt2~orig.jpg", "category": "肖像", "source": "nasa", "source_url": "https://images.nasa.gov/details-jsc2024e022261_alt2", "id": 86}, {"title": "Merano Street Photography by Giovanni Ussi 27.jpg", "photographer": "Giovanni Ussi", "desc": "构图上，Merano Street Photography by Giovanni Ussi 27.jpg以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giovanni Ussi的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Merano_Street_Photography_by_Giovanni_Ussi_27.jpg/960px-Merano_Street_Photography_by_Giovanni_Ussi_27.jpg", "category": "街拍", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AMerano_Street_Photography_by_Giovanni_Ussi_27.jpg", "id": 71}, {"title": "silhouette person walking concrete tiles", "photographer": "Openverse 摄影师", "desc": "构图上，silhouette person walking concrete tiles以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Openverse 摄影师的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "black and white", "black and white photography", "light and shadow", "person photo", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA2L3Vwd2s2MjIwNzk3Mi13aWtpbWVkaWEtaW1hZ2Uta293bjRiZTguanBn.jpg", "category": "光影", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/3296412/free-photo-image-shadow-black-and-white-photography-walking", "id": 244}, {"title": "[Family Group]", "photographer": "Unknown", "desc": "构图上，[Family Group]以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Unknown的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ph/original/DT237387.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/283196", "id": 268}, {"title": "Free gambling table monochrome", "photographer": "Openverse 摄影师", "desc": "构图上，Free gambling table monochrome以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Openverse 摄影师的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "dices", "domino", "gambling", "monochrome domino", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZyZWVyYW5nZXBleGVsczAyNTkyLWltYWdlLWt3dnd6b2V5LmpwZw.jpg", "category": "黑白", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/5917919/image-public-domain-hands-people", "id": 139}, {"title": "Cup and Saucer", "photographer": "Glasgow Pottery Company", "desc": "构图上，Cup and Saucer以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Glasgow Pottery Company的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ad/original/ADA5516.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/2858", "id": 501}, {"title": "Glass pendant in the form of a miniature jar", "photographer": "Met Museum", "desc": "构图上，Glass pendant in the form of a miniature jar以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/gr/original/DP-13080-064.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/243456", "id": 362}, {"title": "Portrait Aubrey Beardsley Frederick H", "photographer": "thegetty", "desc": "构图上，Portrait Aubrey Beardsley Frederick H以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，thegetty的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "body", "face", "hand", "photograph", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2xyL2dldHR5MTA2ZzlyLWltYWdlLmpwZw.jpg", "category": "肖像", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/14262991/portrait-aubrey-beardsley-frederick-evans", "id": 81}, {"title": "Relief fragment", "photographer": "Met Museum", "desc": "构图上，Relief fragment以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/an/original/DP-16504-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/322143", "id": 682}, {"title": "Oedipus and the Sphinx", "photographer": "Gustave Moreau", "desc": "构图上，Oedipus and the Sphinx以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Gustave Moreau的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-14201-023.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437153", "id": 381}, {"title": "Saint Bridget of Sweden Receiving the Rule of Her Order", "photographer": "Agostino d'Antonio di Duccio", "desc": "构图上，Saint Bridget of Sweden Receiving the Rule of Her Order以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Agostino d'Antonio di Duccio的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/es/original/DP224276.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/192770", "id": 340}, {"title": "VIENNA VOLUNTEER.(in Italy 1848) (Supplement", "photographer": "Openverse 摄影师", "desc": "构图上，VIENNA VOLUNTEER.(in Italy 1848) (Supplement以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Openverse 摄影师的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "art", "drawing", "illustration", "paper", "rawpixel"], "img": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA2L3dpZW44ODYwNi1pbWFnZS5qcGc.jpg", "category": "纪实", "source": "rawpixel", "source_url": "https://www.rawpixel.com/image/11574656/image-paper-art-vintage", "id": 468}, {"title": "Eight views of the Yellow Mountains", "photographer": "Zheng Min", "desc": "构图上，Eight views of the Yellow Mountains以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Zheng Min的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/as/original/DP332570.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/77870", "id": 820}, {"title": "Composite Camel with Attendant", "photographer": "Met Museum", "desc": "构图上，Composite Camel with Attendant以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/is/original/DP240653.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/447804", "id": 321}, {"title": "2024 - Photo of the street Plantage Middenlaan in Amsterdam with house facades i", "photographer": "Fons Heijnsbroek", "desc": "构图上，2024 - Photo of the street Plantage Middenlaan in Amsterdam with house facades i以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Fons Heijnsbroek的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/2024_-_Photo_of_the_street_Plantage_Middenlaan_in_Amsterdam_with_house_facades_in_sun_and_shadow_-_street_photography_in_free_images_and_high_resolutions%2C_Dutch_photographer_Fons_Heijnsbroek%2C_Netherlands_2024.tif/lossy-page1-960px-thumbnail.tif.jpg", "category": "光影", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3A2024_-_Photo_of_the_street_Plantage_Middenlaan_in_Amsterdam_with_house_facades_in_sun_and_shadow_-_street_photography_in_free_images_and_high_resolutions%2C_Dutch_photographer_Fons_Heijnsbroek%2C_Netherlands_2024.tif", "id": 246}, {"title": "Joan of Arc", "photographer": "Jules Bastien-Lepage", "desc": "构图上，Joan of Arc以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Jules Bastien-Lepage的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-14201-049.jpg", "category": "街拍", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/435621", "id": 493}, {"title": "The Storm", "photographer": "Pierre-Auguste Cot", "desc": "构图上，The Storm以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Pierre-Auguste Cot的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DT11964.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/435997", "id": 769}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>

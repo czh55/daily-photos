@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日摄影推荐 | Daily Photography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="container">
+  <div class="date">2027年01月01日 星期五</div>
+  <h1>每日摄影推荐</h1>
+  <p class="subtitle">每天精选 20 幅优秀摄影作品，启迪你的视觉灵感</p>
+</header>
+
+<div class="stats-bar container">
+  <div class="stat"><div class="stat-value">20</div><div class="stat-label">今日推荐</div></div>
+  <div class="stat"><div class="stat-value">18</div><div class="stat-label">摄影大师</div></div>
+  <div class="stat"><div class="stat-value">8</div><div class="stat-label">风格流派</div></div>
+</div>
+
+<div class="filter-bar container" id="filterBar"></div>
+
+<div class="archive-link container">
+  <a href="index.html">浏览往期推荐</a>
+</div>
+
+<div class="gallery container" id="gallery"></div>
+
+<footer>
+  <p>每日摄影推荐 &copy; <span id="footerYear"></span> · 自动更新于每日 9:00 · Powered by <span>Cursor Automations</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+var photos = [{"title": "02025 0882 Street photography in Bielsko-Biała.jpg", "photographer": "Marsilar", "desc": "构图上，02025 0882 Street photography in Bielsko-Biała.jpg以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Marsilar的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/02025_0882_Street_photography_in_Bielsko-Bia%C5%82a.jpg/960px-02025_0882_Street_photography_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "category": "街拍", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3A02025_0882_Street_photography_in_Bielsko-Bia%C5%82a.jpg", "id": 588}, {"title": "Dublin pride 2016 parade - Dublin, Ireland - Documentary photography", "photographer": "Giuseppe Milo (www.pixael.com)", "desc": "构图上，Dublin pride 2016 parade - Dublin, Ireland - Documentary photography以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giuseppe Milo (www.pixael.com)的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "amazon", "amnesty", "documentary", "dropbox", "flickr"], "img": "https://live.staticflickr.com/7368/27822902091_4996230ee9_b.jpg", "category": "纪实", "source": "flickr", "source_url": "https://www.flickr.com/photos/87690240@N03/27822902091", "id": 167}, {"title": "Armchair (part of a set)", "photographer": "Nicolas-Quinibert Foliot", "desc": "构图上，Armchair (part of a set)以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Nicolas-Quinibert Foliot的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/es/original/152737.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/197742", "id": 304}, {"title": "Cypresses", "photographer": "Vincent van Gogh", "desc": "构图上，Cypresses以建筑元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Vincent van Gogh的镜头传递出对建筑题材的独到观察与共鸣。", "tags": ["建筑", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP130999.jpg", "category": "建筑", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/437980", "id": 436}, {"title": "Self-Portrait", "photographer": "Edgar Degas", "desc": "构图上，Self-Portrait以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Edgar Degas的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP805828.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/334312", "id": 679}, {"id": 13, "title": "巴塔哥尼亚秋色", "photographer": "未知摄影师", "desc": "南美尽头的原始秋景。火红的山毛榉林与湛蓝的湖泊形成浓烈对比，远山积雪将画面带入一种超越时间的永恒感。", "tags": ["风景", "色彩", "自然"], "img": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80", "category": "风景", "source": "unsplash"}, {"title": "Naser al-Din Shah", "photographer": "Unknown", "desc": "构图上，Naser al-Din Shah以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Unknown的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ph/original/DP202944.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/285455", "id": 417}, {"title": "Jacob Willemsz van Veen (1456–1535), the Artist's Father", "photographer": "Maarten van Heemskerck", "desc": "构图上，Jacob Willemsz van Veen (1456–1535), the Artist's Father以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Maarten van Heemskerck的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-38857-001.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436638", "id": 838}, {"title": "[South Portal, Chartres Cathedral]", "photographer": "Charles Marville", "desc": "构图上，[South Portal, Chartres Cathedral]以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Charles Marville的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ph/original/DP158042.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/283734", "id": 561}, {"title": "Textile Design with Alternating  Hexagons and Starlike Shapes with Pearls in ...", "photographer": "Anonymous, Alsatian, 19th century", "desc": "构图上，Textile Design with Alternating  Hexagons and Starlike Shapes with Pearls in ...以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Anonymous, Alsatian, 19th century的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP889340.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/709079", "id": 771}, {"title": "Landscape with Three Figures and Birds", "photographer": "Albert Flamen", "desc": "构图上，Landscape with Three Figures and Birds以光影元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Albert Flamen的镜头传递出对光影题材的独到观察与共鸣。", "tags": ["光影", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP802105.jpg", "category": "光影", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/335497", "id": 702}, {"title": "Portrait Photography of a Man.jpg", "photographer": "Ready Street", "desc": "构图上，Portrait Photography of a Man.jpg以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Ready Street的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/2/25/Portrait_Photography_of_a_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "category": "肖像", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3APortrait_Photography_of_a_Man.jpg", "id": 733}, {"title": "Fisherman's Lodge At Mount Xisai", "photographer": "Li Jie", "desc": "构图上，Fisherman's Lodge At Mount Xisai以自然元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Li Jie的镜头传递出对自然题材的独到观察与共鸣。", "tags": ["自然", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/as/original/DP-15820-005_crd.jpg", "category": "自然", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/40057", "id": 147}, {"title": "The Monet Family in Their Garden at Argenteuil", "photographer": "Edouard Manet", "desc": "构图上，The Monet Family in Their Garden at Argenteuil以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Edouard Manet的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ep/original/DP-25465-001.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/436965", "id": 540}, {"title": "Harlequin family", "photographer": "Villeroy", "desc": "构图上，Harlequin family以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Villeroy的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/es/original/DP260944.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/207137", "id": 399}, {"title": "Merano Street Photography by Giovanni Ussi 14.jpg", "photographer": "Giovanni Ussi", "desc": "构图上，Merano Street Photography by Giovanni Ussi 14.jpg以街拍元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Giovanni Ussi的镜头传递出对街拍题材的独到观察与共鸣。", "tags": ["街拍", "wikimedia"], "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Merano_Street_Photography_by_Giovanni_Ussi_14.jpg/960px-Merano_Street_Photography_by_Giovanni_Ussi_14.jpg", "category": "街拍", "source": "wikimedia", "source_url": "https://commons.wikimedia.org/wiki/File%3AMerano_Street_Photography_by_Giovanni_Ussi_14.jpg", "id": 485}, {"title": "Terracotta fragment of a kylix: eye-cup (drinking cup)", "photographer": "Met Museum", "desc": "构图上，Terracotta fragment of a kylix: eye-cup (drinking cup)以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/gr/original/DVB13361_1_ff.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/756052", "id": 446}, {"title": "Four Gospels in Armenian", "photographer": "Met Museum", "desc": "构图上，Four Gospels in Armenian以纪实元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对纪实题材的独到观察与共鸣。", "tags": ["纪实", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/md/original/DP228809.jpg", "category": "纪实", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/478665", "id": 471}, {"title": "Receptacle with Figurative Relief and Stopper", "photographer": "Met Museum", "desc": "构图上，Receptacle with Figurative Relief and Stopper以肖像元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Met Museum的镜头传递出对肖像题材的独到观察与共鸣。", "tags": ["肖像", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/ao/original/DP208760.jpg", "category": "肖像", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/316796", "id": 631}, {"title": "Design for a Chalice", "photographer": "Anonymous, French, 19th century", "desc": "构图上，Design for a Chalice以黑白元素形成清晰视觉焦点；光影层次丰富，明暗对比赋予画面深度与空间感；情感表达上，Anonymous, French, 19th century的镜头传递出对黑白题材的独到观察与共鸣。", "tags": ["黑白", "met", "art"], "img": "https://images.metmuseum.org/CRDImages/dp/original/DP812610.jpg", "category": "黑白", "source": "met", "source_url": "https://www.metmuseum.org/art/collection/search/356073", "id": 517}];
+
+(function() {
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+  var categories = ['全部'].concat(
+    Array.from(new Set(photos.map(function(p) { return p.category; })))
+  );
+
+  var filterBar = document.getElementById('filterBar');
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === '全部' ? ' active' : '');
+    btn.textContent = cat;
+    btn.addEventListener('click', function() {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      btn.classList.add('active');
+      renderGallery(cat === '全部' ? null : cat);
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function sourceLabel(src) {
+    var labels = {
+      openverse: 'Openverse',
+      wikimedia: 'Wikimedia',
+      nasa: 'NASA',
+      met: 'Met Museum',
+      unsplash: 'Unsplash',
+      pexels: 'Pexels',
+      pixabay: 'Pixabay',
+      rawpixel: 'Rawpixel'
+    };
+    return labels[src] || src || '';
+  }
+
+  function renderGallery(filter) {
+    var gallery = document.getElementById('gallery');
+    var filtered = filter ? photos.filter(function(p) { return p.category === filter; }) : photos;
+    gallery.innerHTML = filtered.map(function(p, i) {
+      var srcLine = p.source ? '<p class="source-label">' + sourceLabel(p.source) + '</p>' : '';
+      return '<div class="photo-card" data-index="' + i + '" data-img="' + p.img + '" data-caption="' + p.title + ' \u2014 ' + p.photographer + '">' +
+        '<div class="img-wrap">' +
+          '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
+          '<span class="badge">' + p.tags[0] + '</span>' +
+          '<span class="rank">#' + (i + 1) + '</span>' +
+        '</div>' +
+        '<div class="info">' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="photographer">' + p.photographer + '</p>' +
+          srcLine +
+          '<p class="desc">' + p.desc + '</p>' +
+          '<div class="tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var cards = document.querySelectorAll('.photo-card');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].addEventListener('click', function() {
+        document.getElementById('lightboxImg').src = this.dataset.img;
+        document.getElementById('lightboxCaption').textContent = this.dataset.caption;
+        document.getElementById('lightbox').classList.add('active');
+      });
+    }
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightbox').classList.remove('active');
+  });
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === e.currentTarget) document.getElementById('lightbox').classList.remove('active');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+  });
+
+  renderGallery(null);
+})();
+</script>
+
+</body>
+</html>
